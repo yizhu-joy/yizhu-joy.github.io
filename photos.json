@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign first_photo = true %}{% for f in site.static_files %}{% assign folder = f.path | slice: 0, 5 %}{% if folder == "/img/" %}{% unless first_photo %},{% endunless %}{{ f.path | remove_first: "/img/" | jsonify }}{% assign first_photo = false %}{% endif %}{% endfor %}]
